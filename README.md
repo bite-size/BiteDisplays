@@ -4,7 +4,7 @@
 
 **NPCs, holograms, and item and block displays, placed and styled in-game.**
 
-[![Minecraft 26.3](https://img.shields.io/badge/Minecraft-26.3-FF0368?style=flat-square)](#compatibility)
+[![Minecraft 26.4](https://img.shields.io/badge/Minecraft-26.4-FF0368?style=flat-square)](#compatibility)
 [![Spigot | Paper | Purpur](https://img.shields.io/badge/Spigot%20%7C%20Paper%20%7C%20Purpur-supported-4ECDC4?style=flat-square)](#compatibility)
 [![Java 25](https://img.shields.io/badge/Java-25-7209B7?style=flat-square)](#building-from-source)
 [![Latest release](https://img.shields.io/github/v/release/bite-size/BiteDisplays?style=flat-square&color=FF0368&label=release)](https://github.com/bite-size/BiteDisplays/releases)
@@ -32,6 +32,8 @@ BiteDisplays is a lightweight way to bring your spawn, shops, and builds to life
 - **Point and edit.** New entities are selected for you. Look at any other one and `/bd select` it, or click **[SELECT]** in `/bd list`, then move, inspect, or remove it.
 - **Smart tab completion.** Suggests actions, glow colors, every game sound, online players for skins, entity IDs, and the lines on the text display you've selected.
 - **Lightweight.** Entities are vanilla mannequins and display entities, saved to one file off the main thread and spawned only as their chunks load. Bouncing items are animated by players' games, not the server. No extra libraries to install.
+- **Safe saves.** Entities in worlds that load late (Multiverse) are kept and spawn when their world loads. Anything that can't be loaded stays in the file as it was, and a file that can't be read is never overwritten. A startup copy is kept as `entities.json.bak`.
+- **Developer API.** Other plugins can [find entities and react to clicks, spawns, changes, and despawns](#for-developers).
 
 ## Getting started
 
@@ -242,7 +244,7 @@ fun onClick(event: BiteEntityClickEvent) {
 
 | | |
 |---|---|
-| **Minecraft** | 26.3 |
+| **Minecraft** | 26.4 |
 | **Servers** | Spigot, Paper, and Purpur |
 | **Java** | 25 |
 

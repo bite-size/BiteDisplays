@@ -137,7 +137,7 @@ New messages added in updates are filled in automatically, so you never have to 
 
 ## ▸ Compatibility
 
-- **Minecraft:** 26.3
+- **Minecraft:** 26.4
 - **Servers:** Spigot, Paper, and Purpur
 - **Java:** 25
 

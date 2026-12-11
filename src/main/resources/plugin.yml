@@ -1,7 +1,7 @@
 name: BiteDisplays
 version: '${version}'
 main: gg.bitesize.displays.BiteDisplays
-api-version: '26.3'
+api-version: '26.4'
 description: Create NPCs and text, item, and block displays, all in-game.
 author: bitesize
 website: https://bitesize.gg
