@@ -12,7 +12,7 @@ group = "gg.bitesize"
 version = "1.2.0"
 
 // Minecraft version used by every test server task (runServer, runPurpur, runSpigot)
-val testServerVersion = "26.3"
+val testServerVersion = "26.4"
 
 repositories {
     mavenCentral()
@@ -26,7 +26,7 @@ val paper: SourceSet by sourceSets.creating
 
 dependencies {
     // Spigot API is the common surface of Spigot, Paper, and Purpur
-    compileOnly("org.spigotmc:spigot-api:26.3-R0.1-SNAPSHOT")
+    compileOnly("org.spigotmc:spigot-api:26.4-R0.1-SNAPSHOT")
 
     // Downloaded at runtime via plugin.yml `libraries`
     compileOnly(kotlin("stdlib"))
@@ -35,7 +35,7 @@ dependencies {
     implementation("net.kyori:adventure-text-serializer-legacy:5.2.0")
     implementation("org.bstats:bstats-bukkit:3.2.1")
 
-    "paperCompileOnly"("io.papermc.paper:paper-api:26.3.build.+")
+    "paperCompileOnly"("io.papermc.paper:paper-api:26.4.build.+")
     "paperCompileOnly"(kotlin("stdlib"))
     "paperCompileOnly"(sourceSets.main.get().output)
 }
