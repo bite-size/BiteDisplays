@@ -23,7 +23,7 @@ enum class CommandRunner(val key: String) {
     }
 }
 
-/** A command run when a player right-clicks an entity. */
+/** A command run when a player clicks an entity, with either button. */
 data class ClickCommand(val runner: CommandRunner, val command: String)
 
 interface BiteEntity {
@@ -38,7 +38,7 @@ interface BiteEntity {
     val displayId: String get() = "${type.key}-$number"
 }
 
-/** An entity that runs a command when right-clicked: every type. */
+/** An entity that runs a command when clicked: every type. */
 interface Clickable : BiteEntity {
     var command: ClickCommand?
 }

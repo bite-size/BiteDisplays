@@ -27,7 +27,7 @@ BiteDisplays is a lightweight way to bring your spawn, shops, and builds to life
 ## Highlights
 
 - **Four entity types.** NPCs with skins, equipment, and any size, multi-line text displays, and displays of any item or block. NPCs can't be hurt, even by players in creative mode.
-- **Click actions.** NPCs, text, and item and block displays run a command when right-clicked, as the console or as the player who clicked, with `@p` filled in. NPCs can play a sound too.
+- **Click actions.** NPCs, text, and item and block displays run a command when clicked with either button, as the console or as the player who clicked, with `@p` filled in. NPCs can play a sound too.
 - **Modern formatting.** MiniMessage gradients, hex colors, and decorations in names, descriptions, and text lines. Classic `&` color codes work too.
 - **Point and edit.** New entities are selected for you. Look at any other one and `/bd select` it, or click **[SELECT]** in `/bd list`, then move, inspect, or remove it.
 - **Smart tab completion.** Suggests actions, glow colors, every game sound, online players for skins, entity IDs, and the lines on the text display you've selected.
@@ -66,13 +66,13 @@ Editing commands work on whatever you have selected, so you don't name the type.
 | `/bd name [name]` | NPC, item, block | Sets the name above it |
 | `/bd size <scale>` | All | Scales it. NPCs go from `0.0625` to `16`. |
 | `/bd glow [color]` | NPC, item, block | Makes it glow. NPCs take color names like `red` or `aqua`, displays hex colors too. |
-| `/bd cmd [<console\|player> <command>]` | All | Runs a command when it's right-clicked |
+| `/bd cmd [<console\|player> <command>]` | All | Runs a command when it's clicked (left or right) |
 | `/bd rotate <yaw\|pitch> <degrees>` | Item, block | Rotates it |
 | `/bd setblock` | Block | Shows the block you're holding instead |
 | `/bd setitem` | Item | Shows the item you're holding instead |
 | `/bd skin <player>` | NPC | Gives it a player's skin |
 | `/bd desc [text]` | NPC | Sets the line under the name |
-| `/bd sound [sound]` | NPC | Plays a sound when it's right-clicked, like `entity.experience_orb.pickup` |
+| `/bd sound [sound]` | NPC | Plays a sound when it's clicked, like `entity.experience_orb.pickup` |
 | `/bd equipment` | NPC | Opens a menu for its armor and held items |
 | `/bd addline <text>` | Text | Adds a line |
 | `/bd editline <line> <text>` | Text | Replaces a line |
@@ -224,7 +224,7 @@ Other plugins can find BiteDisplays entities and react to them. Add `BiteDisplay
 
 | Event | When |
 |---|---|
-| `BiteEntityClickEvent` | A player right-clicks an entity. Cancel it to skip the NPC's sound and click command and handle the click yourself. |
+| `BiteEntityClickEvent` | A player clicks an entity with either button. Cancel it to skip the NPC's sound and click command and handle the click yourself. |
 | `BiteEntitySpawnEvent` | An entity appears: when it's created, and again every time its chunk loads. |
 | `BiteEntityChangeEvent` | A spawned entity is moved or edited. |
 | `BiteEntityDespawnEvent` | An entity leaves the world. `removed` is true when it was deleted, and false when its chunk unloaded. |

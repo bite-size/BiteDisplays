@@ -10,8 +10,8 @@ import org.bukkit.event.entity.EntityCombustEvent
 import org.bukkit.event.entity.EntityDamageEvent
 
 /**
- * Keeps NPCs from being hurt. They're spawned invulnerable, but vanilla still lets creative players,
- * /kill, and the void through that, so every hit is cancelled.
+ * Keeps NPCs from being hurt. On Paper they're spawned invulnerable, but vanilla still lets creative players,
+ * /kill, and the void through that, and on Spigot they can't be (see Platform), so every hit is cancelled.
  */
 object ProtectionListener : Listener {
 

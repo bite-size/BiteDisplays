@@ -6,11 +6,13 @@ import gg.bitesize.displays.api.BiteEntityInfo
 import gg.bitesize.displays.managers.CommandManager
 import gg.bitesize.displays.managers.ConfigManager
 import gg.bitesize.displays.managers.EntityManager
+import gg.bitesize.displays.models.BiteEntity
 import gg.bitesize.displays.models.BiteNpc
 import gg.bitesize.displays.models.ClickCommand
 import gg.bitesize.displays.models.Clickable
 import gg.bitesize.displays.models.CommandRunner
 import org.bukkit.Bukkit
+import org.bukkit.entity.Entity
 import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
@@ -22,7 +24,8 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 
 /**
- * Handles players right-clicking NPCs and display and text hitboxes: plays the NPC's sound and runs the click command.
+ * Handles players clicking NPCs and display and text hitboxes, with either button: plays the NPC's sound and runs the
+ * click command.
  */
 object EntityInteractListener : Listener {
 
@@ -36,7 +39,7 @@ object EntityInteractListener : Listener {
     const val PROXY_CHANNEL = "BungeeCord"
 
     /**
-     * The only click handler. Since 26.3 a right-click fires PlayerInteractAtEntityEvent alone, and that subclass
+     * The only right-click handler. Since 26.3 a right-click fires PlayerInteractAtEntityEvent alone, and that subclass
      * shares this event's handler list, so it lands here. A second handler for it would run each click twice.
      */
     @EventHandler
@@ -47,11 +50,24 @@ object EntityInteractListener : Listener {
         event.isCancelled = true
         if (event.hand != EquipmentSlot.HAND) return
 
-        val player = event.player
+        click(event.player, entity, event.rightClicked)
+    }
+
+    /**
+     * A left-click, from the one attack listener the platform registers ([gg.bitesize.displays.platform.Platform]).
+     * True if the entity is one of ours, so the caller cancels the hit.
+     */
+    fun onAttack(player: Player, attacked: Entity): Boolean {
+        val entity = EntityManager.findByBukkitId(attacked.uniqueId) ?: return false
+        click(player, entity, attacked)
+        return true
+    }
+
+    private fun click(player: Player, entity: BiteEntity, clicked: Entity) {
         if (!offCooldown(player)) return
 
         // Other plugins can take the click over (a quest NPC, say); cancelling skips the sound and command
-        val click = BiteEntityClickEvent(player, BiteEntityInfo(entity), event.rightClicked)
+        val click = BiteEntityClickEvent(player, BiteEntityInfo(entity), clicked)
         Bukkit.getPluginManager().callEvent(click)
         if (click.isCancelled) return
 

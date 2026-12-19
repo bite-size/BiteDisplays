@@ -348,7 +348,8 @@ object EntityManager {
         val world = npc.location.world ?: return null
         return world.spawn(npc.location, Mannequin::class.java) { mannequin ->
             mannequin.setGravity(false)
-            mannequin.isInvulnerable = true
+            // ProtectionListener cancels all damage either way
+            mannequin.isInvulnerable = platform.seesHitsOnInvulnerable
             mannequin.isPersistent = false
             mannequin.setImmovable(true)
             // Players walk through NPCs, and the NPC skips the collision checks a living entity runs every tick

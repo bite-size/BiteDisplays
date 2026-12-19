@@ -7,7 +7,7 @@ import org.bukkit.event.Event
 import org.bukkit.event.HandlerList
 
 /**
- * A player right-clicked a BiteDisplays entity (an NPC, or a display's or text's hitbox). Fired before
+ * A player clicked a BiteDisplays entity with either button (an NPC, or a display's or text's hitbox). Fired before
  * the NPC's sound plays and the click command runs; cancel it to skip both, for example when your
  * plugin handles the click itself. Main thread. Clicks inside `clicks.cooldown` don't fire it.
  */

@@ -39,6 +39,7 @@ class BiteDisplays : JavaPlugin() {
         CommandManager.syncCommands()
 
         server.pluginManager.registerEvents(EntityInteractListener, this)
+        server.pluginManager.registerEvents(Platform.current.attackListener, this)
         server.pluginManager.registerEvents(WorldListener, this)
         server.pluginManager.registerEvents(GuiListener, this)
         server.pluginManager.registerEvents(PlayerListener, this)

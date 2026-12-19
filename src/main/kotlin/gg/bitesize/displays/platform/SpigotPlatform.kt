@@ -16,6 +16,11 @@ object SpigotPlatform : Platform {
 
     override val name = "Spigot"
 
+    override val attackListener = SpigotAttackListener
+
+    // The server drops the hit before any event, unless the player is in creative
+    override val seesHitsOnInvulnerable = false
+
     // A profile with only textures, like vanilla's {profile:{properties:[...]}}
     private const val NIL_UUID = "00000000-0000-0000-0000-000000000000"
 

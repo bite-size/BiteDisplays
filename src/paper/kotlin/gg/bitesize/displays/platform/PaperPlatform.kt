@@ -17,6 +17,10 @@ class PaperPlatform : Platform {
 
     override val name = "Paper"
 
+    override val attackListener = PaperAttackListener
+
+    override val seesHitsOnInvulnerable = true
+
     private val miniMessage = MiniMessage.miniMessage()
 
     override fun setName(entity: Entity, text: String?) {

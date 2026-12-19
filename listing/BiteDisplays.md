@@ -9,7 +9,7 @@ Your spawn deserves more than signs. BiteDisplays lets you place NPCs with real 
 ## ▸ Key Features
 
 - **Four Entity Types:** NPCs with skins, equipment, and any size, multi-line text displays, and item and block displays.
-- **Click Actions:** NPCs, text, and item and block displays run a command when right-clicked, as the console or the player, with `@p` filled in. NPCs can play a sound too.
+- **Click Actions:** NPCs, text, and item and block displays run a command when clicked, as the console or the player, with `@p` filled in. NPCs can play a sound too.
 - **Modern Formatting:** MiniMessage gradients, HEX colors, and decorations in every name and line. Classic `&` codes work too.
 - **Point & Edit:** New entities are selected for you. Look at any other one, or click **[SELECT]** in the list, then move, inspect, or remove it.
 - **Spigot, Paper & Purpur:** One jar that runs on all three, tested on each.
@@ -55,12 +55,12 @@ Editing commands work on your selection, whatever it is. If one doesn't fit, it 
 | `/bd name [name]` | NPC, item, block | Set the name |
 | `/bd size <scale>` | All | Scale it |
 | `/bd glow [color]` | NPC, item, block | Glow in a color name (or HEX for displays) |
-| `/bd cmd [<console\|player> <command>]` | All | Run a command on right-click |
+| `/bd cmd [<console\|player> <command>]` | All | Run a command on click |
 | `/bd rotate <yaw\|pitch> <degrees>` | Item, block | Rotate it |
 | `/bd setblock` / `/bd setitem` | Block / item | Swap in the block or item you're holding |
 | `/bd skin <player>` | NPC | Use a player's skin |
 | `/bd desc [text]` | NPC | Set the line under the name |
-| `/bd sound [sound]` | NPC | Play a sound on right-click |
+| `/bd sound [sound]` | NPC | Play a sound on click |
 | `/bd equipment` | NPC | Open the equipment menu |
 | `/bd addline <text>` / `editline <line> <text>` / `delline <line>` | Text | Add, replace, or remove a line |
 | `/bd background [hex]` | Text | Set the background color |

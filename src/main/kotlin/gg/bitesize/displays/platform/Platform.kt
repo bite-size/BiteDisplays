@@ -3,6 +3,7 @@ package gg.bitesize.displays.platform
 import org.bukkit.entity.Entity
 import org.bukkit.entity.Mannequin
 import org.bukkit.entity.TextDisplay
+import org.bukkit.event.Listener
 
 /** A skin's signed `textures` property, as stored in entities.json. */
 data class Skin(val value: String, val signature: String?)
@@ -18,6 +19,12 @@ data class Skin(val value: String, val signature: String?)
 interface Platform {
 
     val name: String
+
+    /** Reports left-clicks to [gg.bitesize.displays.listeners.EntityInteractListener.onAttack], once per hit. */
+    val attackListener: Listener
+
+    /** Whether [attackListener] hears about hits on an invulnerable entity. If not, NPCs can't be spawned invulnerable. */
+    val seesHitsOnInvulnerable: Boolean
 
     /** Sets or clears (null) an entity's visible name. */
     fun setName(entity: Entity, text: String?)
